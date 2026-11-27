@@ -1,0 +1,12 @@
+Recorded execution transcript | UTC | 2026-11-27T11:25:31.484+00:00
+Removed only the disposable, locally created .git history; no remote was configured.
+$ git init -b main
+Initialized empty Git repository in C:/Users/Bryan/Documents/Codex/2026-11-27/till-friday-23-59-with-report/outputs/lab14-review/.git/
+exit=0
+$ git config user.name "Local Lab"
+
+exit=0
+$ git config user.email lab@localhost
+
+exit=0
+$ git add -A

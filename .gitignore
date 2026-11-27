@@ -1,0 +1,7 @@
+secrets/
+backups/
+.env
+*.dump
+__pycache__/
+*.pyc
+.runtime/

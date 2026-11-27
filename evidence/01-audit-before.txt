@@ -1,0 +1,58 @@
+Recorded execution transcript | UTC | 2026-11-27T11:24:15.723+00:00
+$ git init -b main
+warning: re-init: ignored --initial-branch=main
+Reinitialized existing Git repository in C:/Users/Bryan/Documents/Codex/2026-11-27/till-friday-23-59-with-report/outputs/lab14-review/.git/
+exit=0
+$ git config user.name "Local Lab"
+
+exit=0
+$ git config user.email lab@localhost
+
+exit=0
+$ git add -A
+warning: in the working copy of '.env', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'compose.override.yaml', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'evidence/01-audit-before.txt', CRLF will be replaced by LF the next time Git touches it
+exit=0
+$ git add -f secrets/app_db_password.txt .env
+warning: in the working copy of '.env', CRLF will be replaced by LF the next time Git touches it
+exit=0
+$ git commit -m "Disposable audit exercise; never push this history"
+[main ada1f1d] Disposable audit exercise; never push this history
+ 6 files changed, 12 insertions(+), 6 deletions(-)
+ create mode 100644 .gitattributes
+exit=0
+$ docker compose up -d
+ Container lab14-review-bonus5-db-replica-1 Running 
+ Container lab14-review-bonus5-backup-1 Running 
+ Container lab14-review-bonus5-lb-1 Running 
+ Container lab14-review-bonus5-web-b-1 Running 
+ Container lab14-review-bonus5-writer-1 Running 
+ Container lab14-review-bonus5-db-primary-1 Running 
+ Container lab14-review-bonus5-web-a-1 Running 
+ Container lab14-review-bonus5-web-c-1 Running 
+ Container lab14-review-bonus5-db-primary-1 Waiting 
+ Container lab14-review-bonus5-db-primary-1 Healthy
+exit=0
+$ "C:\Program Files\Git\bin\bash.exe" audit.sh
+FAIL  db-primary publishes no port (got: 1)
+FAIL  no PASSWORD= in container environment (got: 1)
+PASS  web-a runs as non-root
+FAIL  web-b runs as non-root (got: 0)
+PASS  web-c runs as non-root
+FAIL  no secret files tracked by Git (got: 2)
+FAIL  no secret files in any reachable Git history (got: 1)
+exit=1
+$ docker inspect ef346e9a9a27efbfd3becd21ab91e752868cf6bccecb2f19667b0384a9fa6da3 --format "{{json .HostConfig.PortBindings}}"
+{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"15432"}]}
+exit=0
+$ docker inspect de6923d65f4034071ec67b6e944bd0d6eb5d1df778f06c63dfb2ab320fb8b43e --format "{{.Config.User}} {{json .Config.Env}}"
+root ["ZONE=b","DB_PASSWORD=[REDACTED]","PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305","PYTHON_VERSION=3.12.16","PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"]
+exit=0
+$ git ls-files -- .env secrets/
+.env
+secrets/app_db_password.txt
+exit=0
+$ git log --all --oneline -- .env secrets/
+5e8ff2a Disposable audit exercise; never push this history
+exit=0

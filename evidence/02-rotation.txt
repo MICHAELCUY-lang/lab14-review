@@ -1,0 +1,29 @@
+Recorded execution transcript | UTC | 2026-11-27T11:24:41.196+00:00
+$ ALTER ROLE app PASSWORD [REDACTED]; then overwrite the existing secret file in place
+$ docker compose logs --tail=8 writer
+writer-1  | {"event": "ACK", "id": 14, "epoch": 1795778677.8131661}
+writer-1  | {"event": "ACK", "id": 15, "epoch": 1795778679.8316255}
+writer-1  | {"event": "ACK", "id": 16, "epoch": 1795778681.8443406}
+writer-1  | {"event": "ACK", "id": 17, "epoch": 1795778683.8534334}
+writer-1  | {"event": "ACK", "id": 18, "epoch": 1795778685.8784268}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778687.8858814}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778689.8951993}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778691.9107323}
+exit=0
+$ docker compose restart writer
+ Container lab14-review-bonus5-writer-1 Restarting 
+ Container lab14-review-bonus5-writer-1 Started
+exit=0
+{
+  "samples": 33,
+  "failed_requests": 0,
+  "first_ok_s": 0.08,
+  "last_failure_s": 0,
+  "max_latency_s": 0.0522,
+  "zones": [
+    "a",
+    "b",
+    "c"
+  ],
+  "failure_utc": "2026-11-27T11:24:43.201+00:00"
+}
