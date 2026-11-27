@@ -1,0 +1,34 @@
+{"zone": "b", "checked": "2026-11-27T11:28:40.077430+00:00", "rows": 7, "max_id": 7, "db": "ok", "http": 200, "epoch": 1795778920.0704298, "completed": 1795778920.0889614, "latency_s": 0.0185}
+{"zone": "c", "checked": "2026-11-27T11:28:40.587584+00:00", "rows": 7, "max_id": 7, "db": "ok", "http": 200, "epoch": 1795778920.585189, "completed": 1795778920.605656, "latency_s": 0.0205}
+{"zone": "a", "checked": "2026-11-27T11:28:41.094787+00:00", "rows": 8, "max_id": 8, "db": "ok", "http": 200, "epoch": 1795778921.0910666, "completed": 1795778921.1072574, "latency_s": 0.0162}
+{"zone": "b", "checked": "2026-11-27T11:28:41.605593+00:00", "rows": 8, "max_id": 8, "db": "ok", "http": 200, "epoch": 1795778921.6022317, "completed": 1795778921.6186707, "latency_s": 0.0164}
+{"zone": "c", "checked": "2026-11-27T11:28:42.118199+00:00", "rows": 8, "max_id": 8, "db": "ok", "http": 200, "epoch": 1795778922.114673, "completed": 1795778922.1317348, "latency_s": 0.0171}
+{"zone": "a", "checked": "2026-11-27T11:28:42.653784+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778922.6193154, "completed": 1795778922.6601295, "latency_s": 0.0408}
+{"zone": "b", "checked": "2026-11-27T11:28:43.171511+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778923.1345468, "completed": 1795778923.1784565, "latency_s": 0.0439}
+{"zone": "c", "checked": "2026-11-27T11:28:43.679260+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778923.6442862, "completed": 1795778923.6855743, "latency_s": 0.0413}
+{"zone": "a", "checked": "2026-11-27T11:28:44.200562+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778924.1589568, "completed": 1795778924.206531, "latency_s": 0.0476}
+{"zone": "b", "checked": "2026-11-27T11:28:44.699274+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778924.6730576, "completed": 1795778924.7062147, "latency_s": 0.0332}
+{"zone": "c", "checked": "2026-11-27T11:28:45.224777+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778925.1878488, "completed": 1795778925.230435, "latency_s": 0.0426}
+{"zone": "a", "checked": "2026-11-27T11:28:45.748645+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778925.7030427, "completed": 1795778925.7551982, "latency_s": 0.0522}
+{"zone": "b", "checked": "2026-11-27T11:28:46.240844+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778926.2169163, "completed": 1795778926.2428637, "latency_s": 0.0259}
+{"zone": "c", "checked": "2026-11-27T11:28:46.784571+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778926.7326093, "completed": 1795778926.7877665, "latency_s": 0.0552}
+{"zone": "a", "checked": "2026-11-27T11:28:47.268786+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778927.245402, "completed": 1795778927.2713532, "latency_s": 0.026}
+{"zone": "b", "checked": "2026-11-27T11:28:47.776276+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778927.7586467, "completed": 1795778927.7798831, "latency_s": 0.0212}
+{"zone": "c", "checked": "2026-11-27T11:28:48.298775+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778928.2714202, "completed": 1795778928.3007646, "latency_s": 0.0293}
+{"zone": "a", "checked": "2026-11-27T11:28:48.799712+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778928.7868676, "completed": 1795778928.8017757, "latency_s": 0.0149}
+{"zone": "b", "checked": "2026-11-27T11:28:49.337876+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778929.2983344, "completed": 1795778929.3428774, "latency_s": 0.0445}
+{"zone": "c", "checked": "2026-11-27T11:28:49.843266+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778929.807111, "completed": 1795778929.8481967, "latency_s": 0.0411}
+{"zone": "a", "checked": "2026-11-27T11:28:50.353420+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778930.322364, "completed": 1795778930.3570206, "latency_s": 0.0347}
+{"zone": "b", "checked": "2026-11-27T11:28:50.848334+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778930.834031, "completed": 1795778930.8518631, "latency_s": 0.0178}
+{"zone": "c", "checked": "2026-11-27T11:28:51.379609+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778931.3476918, "completed": 1795778931.3818536, "latency_s": 0.0342}
+{"zone": "a", "checked": "2026-11-27T11:28:51.893203+00:00", "db": "DOWN", "error": "OperationalError", "http": 503, "epoch": 1795778931.8601706, "completed": 1795778931.8953698, "latency_s": 0.0352}
+{"zone": "b", "checked": "2026-11-27T11:28:52.374386+00:00", "rows": 8, "max_id": 8, "db": "ok", "http": 200, "epoch": 1795778932.3713148, "completed": 1795778932.3962147, "latency_s": 0.0249}
+{"zone": "a", "checked": "2026-11-27T11:28:52.906151+00:00", "rows": 9, "max_id": 35, "db": "ok", "http": 200, "epoch": 1795778932.887358, "completed": 1795778932.9173062, "latency_s": 0.0299}
+{"zone": "b", "checked": "2026-11-27T11:28:53.418217+00:00", "rows": 9, "max_id": 35, "db": "ok", "http": 200, "epoch": 1795778933.3996427, "completed": 1795778933.4287703, "latency_s": 0.0291}
+{"zone": "c", "checked": "2026-11-27T11:28:53.917608+00:00", "rows": 9, "max_id": 35, "db": "ok", "http": 200, "epoch": 1795778933.9131343, "completed": 1795778933.9274743, "latency_s": 0.0143}
+{"zone": "a", "checked": "2026-11-27T11:28:54.446468+00:00", "rows": 9, "max_id": 35, "db": "ok", "http": 200, "epoch": 1795778934.4262533, "completed": 1795778934.4587607, "latency_s": 0.0325}
+{"zone": "b", "checked": "2026-11-27T11:28:54.954808+00:00", "rows": 10, "max_id": 36, "db": "ok", "http": 200, "epoch": 1795778934.9377935, "completed": 1795778934.9675362, "latency_s": 0.0297}
+{"zone": "c", "checked": "2026-11-27T11:28:55.469777+00:00", "rows": 10, "max_id": 36, "db": "ok", "http": 200, "epoch": 1795778935.453067, "completed": 1795778935.485261, "latency_s": 0.0322}
+{"zone": "a", "checked": "2026-11-27T11:28:55.970975+00:00", "rows": 10, "max_id": 36, "db": "ok", "http": 200, "epoch": 1795778935.9682384, "completed": 1795778935.9840472, "latency_s": 0.0158}
+{"zone": "b", "checked": "2026-11-27T11:28:56.485140+00:00", "rows": 10, "max_id": 36, "db": "ok", "http": 200, "epoch": 1795778936.4817781, "completed": 1795778936.497614, "latency_s": 0.0158}
+{"zone": "c", "checked": "2026-11-27T11:28:57.008610+00:00", "rows": 11, "max_id": 37, "db": "ok", "http": 200, "epoch": 1795778936.9919572, "completed": 1795778937.0227375, "latency_s": 0.0308}

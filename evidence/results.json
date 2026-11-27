@@ -1,0 +1,122 @@
+{
+  "rotation": {
+    "samples": 33,
+    "failed_requests": 0,
+    "first_ok_s": 0.08,
+    "last_failure_s": 0,
+    "max_latency_s": 0.0522,
+    "zones": [
+      "a",
+      "b",
+      "c"
+    ],
+    "failure_utc": "2026-11-27T11:24:43.201+00:00"
+  },
+  "zones": [
+    {
+      "samples": 13,
+      "failed_requests": 0,
+      "first_ok_s": 0.446,
+      "last_failure_s": 0,
+      "max_latency_s": 1.0232,
+      "zones": [
+        "b",
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:28:01.544+00:00",
+      "killed": "web-a",
+      "expected": "0 failed requests; two survivors after a, one after a+b"
+    },
+    {
+      "samples": 13,
+      "failed_requests": 0,
+      "first_ok_s": 0.442,
+      "last_failure_s": 0,
+      "max_latency_s": 1.017,
+      "zones": [
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:28:11.072+00:00",
+      "killed": "web-b",
+      "expected": "0 failed requests; two survivors after a, one after a+b"
+    },
+    {
+      "samples": 18,
+      "failed_requests": 0,
+      "first_ok_s": 1.503,
+      "last_failure_s": 0,
+      "max_latency_s": 1.0443,
+      "zones": [
+        "b",
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:40:45.163+00:00",
+      "killed": "web-a (watch.sh repeat)",
+      "expected": "0 failed requests; web-b and web-c survive"
+    }
+  ],
+  "failover": [
+    {
+      "samples": 29,
+      "failed_requests": 19,
+      "first_ok_s": 10.168,
+      "last_failure_s": 9.667,
+      "max_latency_s": 0.0552,
+      "zones": [
+        "a",
+        "b",
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:28:42.228+00:00",
+      "run": 1,
+      "acknowledged_before_failure": 8,
+      "lost_acknowledged_rows": 0,
+      "missing_ids": [],
+      "expected": "RTO <= 10 s, RPO 0 rows at this light load; async replication can lose rows"
+    },
+    {
+      "samples": 39,
+      "failed_requests": 29,
+      "first_ok_s": 15.261,
+      "last_failure_s": 14.77,
+      "max_latency_s": 0.0647,
+      "zones": [
+        "a",
+        "b",
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:29:19.000+00:00",
+      "run": 2,
+      "acknowledged_before_failure": 7,
+      "lost_acknowledged_rows": 0,
+      "missing_ids": [],
+      "expected": "RTO <= 10 s, RPO 0 rows at this light load; async replication can lose rows"
+    }
+  ],
+  "backup_wait_started": "2026-11-27T11:29:52.200+00:00",
+  "restore": {
+    "samples": 23,
+    "failed_requests": 0,
+    "first_ok_s": 0.059,
+    "last_failure_s": 0,
+    "max_latency_s": 2.0458,
+    "zones": [
+      "a",
+      "b",
+      "c"
+    ],
+    "failure_utc": "2026-11-27T11:39:59.161+00:00",
+    "restore_point_archive": "20261127T113952Z.dump",
+    "rows_before": 302,
+    "rows_restored": 299,
+    "rows_lost": 3,
+    "delete_utc": "2026-11-27T11:39:59.161+00:00",
+    "user_data_restored_utc": "2026-11-27T11:40:08.328+00:00",
+    "data_rto_s": 9.167,
+    "pg_restore_s": 0.5,
+    "writer_run_s": 620.0,
+    "retained_dumps": 5,
+    "delete_replicated_rows": "0",
+    "expected": "RPO <= 120 s plus dump duration; RTO <= 60 s for this small local database"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "no_tracked_secret_paths": true,
+  "no_secret_paths_in_reachable_history": true,
+  "git_object_secret_scan": true,
+  "python_sources_parse": true,
+  "all_pdf_pages_rendered_and_visually_reviewed": true,
+  "fillable_repository_url_field_present": true,
+  "generated_secrets_and_dumps_removed_from_delivery": true
+}

@@ -10,3 +10,47 @@ $ git config user.email lab@localhost
 
 exit=0
 $ git add -A
+warning: in the working copy of 'evidence/01-audit-before.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'evidence/02-rotation.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'evidence/03-audit-after.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'evidence/rotation-probe.jsonl', CRLF will be replaced by LF the next time Git touches it
+exit=0
+$ git commit -m "Hardened local HA lab with no credential history"
+[main (root-commit) 52b31b4] Hardened local HA lab with no credential history
+ 23 files changed, 804 insertions(+)
+ create mode 100644 .dockerignore
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 Dockerfile
+ create mode 100644 app/common.py
+ create mode 100644 app/server.py
+ create mode 100644 app/writer.py
+ create mode 100644 audit.sh
+ create mode 100644 compose.yaml
+ create mode 100644 config/db_host
+ create mode 100644 db/backup.sh
+ create mode 100644 db/init.sh
+ create mode 100644 db/replica.sh
+ create mode 100644 evidence/01-audit-before.txt
+ create mode 100644 evidence/02-rotation.txt
+ create mode 100644 evidence/03-audit-after.txt
+ create mode 100644 evidence/rotation-probe.jsonl
+ create mode 100644 failover.sh
+ create mode 100644 haproxy.cfg
+ create mode 100644 tools/run_drills.py
+ create mode 100644 tools/setup.py
+ create mode 100644 tools/watch.py
+ create mode 100644 watch.sh
+exit=0
+$ "C:\Program Files\Git\bin\bash.exe" audit.sh
+PASS  db-primary publishes no port
+PASS  no PASSWORD= in container environment
+PASS  web-a runs as non-root
+PASS  web-b runs as non-root
+PASS  web-c runs as non-root
+PASS  no secret files tracked by Git
+PASS  no secret files in any reachable Git history
+exit=0
+$ docker compose exec -T db-primary psql -X -At -v ON_ERROR_STOP=1 -U postgres -d app
+replicator|streaming|async
+exit=0

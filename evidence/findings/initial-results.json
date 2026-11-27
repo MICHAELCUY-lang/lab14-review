@@ -1,0 +1,63 @@
+{
+  "rotation": {
+    "samples": 33,
+    "failed_requests": 0,
+    "first_ok_s": 0.08,
+    "last_failure_s": 0,
+    "max_latency_s": 0.0522,
+    "zones": [
+      "a",
+      "b",
+      "c"
+    ],
+    "failure_utc": "2026-11-27T11:24:43.201+00:00"
+  },
+  "zones": [
+    {
+      "samples": 13,
+      "failed_requests": 0,
+      "first_ok_s": 0.385,
+      "last_failure_s": 0,
+      "max_latency_s": 1.0343,
+      "zones": [
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:25:45.814+00:00",
+      "killed": "web-a",
+      "expected": "0 failed requests; two survivors after a, one after a+b"
+    },
+    {
+      "samples": 14,
+      "failed_requests": 0,
+      "first_ok_s": 0.412,
+      "last_failure_s": 0,
+      "max_latency_s": 0.0384,
+      "zones": [
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:25:55.335+00:00",
+      "killed": "web-b",
+      "expected": "0 failed requests; two survivors after a, one after a+b"
+    }
+  ],
+  "failover": [
+    {
+      "samples": 49,
+      "failed_requests": 39,
+      "first_ok_s": 20.432,
+      "last_failure_s": 19.914,
+      "max_latency_s": 0.0903,
+      "zones": [
+        "a",
+        "b",
+        "c"
+      ],
+      "failure_utc": "2026-11-27T11:26:24.229+00:00",
+      "run": 1,
+      "acknowledged_before_failure": 7,
+      "lost_acknowledged_rows": 0,
+      "missing_ids": [],
+      "expected": "RTO <= 10 s, RPO 0 rows at this light load; async replication can lose rows"
+    }
+  ]
+}

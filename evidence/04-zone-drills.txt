@@ -1,0 +1,42 @@
+Recorded execution transcript | UTC | 2026-11-27T11:27:59.398+00:00
+$ docker compose kill web-a
+ Container lab14-review-bonus5-web-a-1 Killing 
+ Container lab14-review-bonus5-web-a-1 Killed
+exit=0
+{
+  "samples": 13,
+  "failed_requests": 0,
+  "first_ok_s": 0.446,
+  "last_failure_s": 0,
+  "max_latency_s": 1.0232,
+  "zones": [
+    "b",
+    "c"
+  ],
+  "failure_utc": "2026-11-27T11:28:01.544+00:00",
+  "killed": "web-a",
+  "expected": "0 failed requests; two survivors after a, one after a+b"
+}
+$ docker compose kill web-b
+ Container lab14-review-bonus5-web-b-1 Killing 
+ Container lab14-review-bonus5-web-b-1 Killed
+exit=0
+{
+  "samples": 13,
+  "failed_requests": 0,
+  "first_ok_s": 0.442,
+  "last_failure_s": 0,
+  "max_latency_s": 1.017,
+  "zones": [
+    "c"
+  ],
+  "failure_utc": "2026-11-27T11:28:11.072+00:00",
+  "killed": "web-b",
+  "expected": "0 failed requests; two survivors after a, one after a+b"
+}
+$ docker compose up -d web-a web-b
+ Container lab14-review-bonus5-web-b-1 Starting 
+ Container lab14-review-bonus5-web-a-1 Starting 
+ Container lab14-review-bonus5-web-b-1 Started 
+ Container lab14-review-bonus5-web-a-1 Started
+exit=0

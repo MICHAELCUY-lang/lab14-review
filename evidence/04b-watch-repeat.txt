@@ -1,0 +1,24 @@
+Recorded execution transcript | UTC | 2026-11-27T11:40:42.958+00:00
+$ bash watch.sh http://127.0.0.1:18080/ 12 &
+$ docker compose kill web-a
+ Container lab14-review-bonus5-web-a-1 Killing 
+ Container lab14-review-bonus5-web-a-1 Killed
+exit=0
+{
+  "samples": 18,
+  "failed_requests": 0,
+  "first_ok_s": 1.503,
+  "last_failure_s": 0,
+  "max_latency_s": 1.0443,
+  "zones": [
+    "b",
+    "c"
+  ],
+  "failure_utc": "2026-11-27T11:40:45.163+00:00",
+  "killed": "web-a (watch.sh repeat)",
+  "expected": "0 failed requests; web-b and web-c survive"
+}
+$ docker compose up -d web-a
+ Container lab14-review-bonus5-web-a-1 Starting 
+ Container lab14-review-bonus5-web-a-1 Started
+exit=0

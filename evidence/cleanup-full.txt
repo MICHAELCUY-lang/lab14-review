@@ -1,0 +1,47 @@
+Recorded execution transcript | UTC | 2026-11-27T11:41:35.771351+00:00
+$ docker compose down -v --remove-orphans
+ Container lab14-review-bonus5-backup-1 Stopping 
+ Container lab14-review-bonus5-web-b-1 Stopping 
+ Container lab14-review-bonus5-web-c-1 Stopping 
+ Container lab14-review-bonus5-writer-1 Stopping 
+ Container lab14-review-bonus5-web-a-1 Stopping 
+ Container lab14-review-bonus5-lb-1 Stopping 
+ Container lab14-review-bonus5-db-replica-1 Stopping 
+ Container lab14-review-bonus5-db-replica-1 Stopped 
+ Container lab14-review-bonus5-db-replica-1 Removing 
+ Container lab14-review-bonus5-db-replica-1 Removed 
+ Container lab14-review-bonus5-db-primary-1 Stopping 
+ Container lab14-review-bonus5-lb-1 Stopped 
+ Container lab14-review-bonus5-lb-1 Removing 
+ Container lab14-review-bonus5-lb-1 Removed 
+ Container lab14-review-bonus5-db-primary-1 Stopped 
+ Container lab14-review-bonus5-db-primary-1 Removing 
+ Container lab14-review-bonus5-db-primary-1 Removed 
+ Container lab14-review-bonus5-web-b-1 Stopped 
+ Container lab14-review-bonus5-web-b-1 Removing 
+ Container lab14-review-bonus5-web-b-1 Removed 
+ Container lab14-review-bonus5-web-a-1 Stopped 
+ Container lab14-review-bonus5-web-a-1 Removing 
+ Container lab14-review-bonus5-web-a-1 Removed 
+ Container lab14-review-bonus5-writer-1 Stopped 
+ Container lab14-review-bonus5-writer-1 Removing 
+ Container lab14-review-bonus5-writer-1 Removed 
+ Container lab14-review-bonus5-backup-1 Stopped 
+ Container lab14-review-bonus5-backup-1 Removing 
+ Container lab14-review-bonus5-backup-1 Removed 
+ Container lab14-review-bonus5-web-c-1 Stopped 
+ Container lab14-review-bonus5-web-c-1 Removing 
+ Container lab14-review-bonus5-web-c-1 Removed 
+ Volume lab14-review-bonus5_replica-data Removing 
+ Volume lab14-review-bonus5_primary-data Removing 
+ Network lab14-review-bonus5_region Removing 
+ Network lab14-review-bonus5_edge Removing 
+ Volume lab14-review-bonus5_replica-data Removed 
+ Volume lab14-review-bonus5_primary-data Removed 
+ Network lab14-review-bonus5_region Removed 
+ Network lab14-review-bonus5_edge Removed 
+exit=0
+$ docker image rm lab14-review-bonus5-web:1.0
+Untagged: lab14-review-bonus5-web:1.0
+Deleted: sha256:d63c89f61736149334789ed36f0ba0f11762676d7445a068ec273186ef6d5262
+exit=0

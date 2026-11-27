@@ -1,0 +1,14 @@
+2026-11-27T11:29:17.332Z watching db-primary
+2026-11-27T11:29:22.180Z primary check failed (1/3)
+2026-11-27T11:29:25.496Z primary check failed (2/3)
+2026-11-27T11:29:28.847Z primary check failed (3/3)
+ Container lab14-review-bonus5-db-primary-1 Stopping 
+ Container lab14-review-bonus5-db-primary-1 Stopped 
+2026-11-27T11:29:29.472Z old primary fenced
+ pg_promote 
+------------
+ t
+(1 row)
+
+2026-11-27T11:29:34.154Z replica promoted
+2026-11-27T11:29:34.170Z DB address repointed

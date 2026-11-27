@@ -142,6 +142,8 @@ def init_git():
 
 
 def task1():
+    if (ROOT / '.git').exists():
+        raise RuntimeError('Task 1 requires a fresh disposable copy without an existing .git directory. Existing history was not changed.')
     section('01-audit-before')
     password = (ROOT / 'secrets/app_db_password.txt').read_text().strip()
     (ROOT / '.env').write_text('APP_DB_PASSWORD=' + password + '\n', encoding='ascii')
@@ -317,7 +319,6 @@ def task4():
         dc('cp', 'backups/' + newest.name, 'db-primary:/tmp/restore.dump')
         restore_start = time.time()
         dc('exec', '-T', 'db-primary', 'pg_restore', '-U', 'postgres', '-d', 'app_restored', '--no-owner', '/tmp/restore.dump')
-        sql('ALTER TABLE notes OWNER TO app;', show=False) if False else None
         dc('exec','-T','db-primary','psql','-U','postgres','-d','app_restored','-v','ON_ERROR_STOP=1','-c','ALTER TABLE notes OWNER TO app;')
         restore_seconds = time.time()-restore_start
         # Stop all clients before swapping names; keep the old DB for examination.
@@ -329,7 +330,10 @@ def task4():
         wait_ready()
         time.sleep(3)
     restored_ids=set(map(int,sql('SELECT id FROM notes ORDER BY id;').splitlines()))
-    successes=[r for r in probe.rows if r['epoch'] >= deleted and r.get('rows',0) > 0 and r.get('db') == 'ok']
+    # A response started while the DELETE command is being issued can still show
+    # the original rows. Require the restored snapshot count after an empty response.
+    empty_seen=min(r['completed'] for r in probe.rows if r['epoch'] >= deleted and r.get('rows') == 0)
+    successes=[r for r in probe.rows if r['epoch'] >= empty_seen and r.get('rows') == len(restored_ids) and r.get('db') == 'ok']
     seen=successes[0]['completed']
     result=probe.summary(deleted)
     result.update(restore_point_archive=newest.name, rows_before=len(before_ids), rows_restored=len(restored_ids),
@@ -349,10 +353,6 @@ if __name__ == '__main__':
     if (E / 'results.json').exists():
         RESULTS.update(json.loads((E / 'results.json').read_text()))
     if stage in ('1','all'): task1()
-    if stage == 'finalize-security':
-        text = (E / '02-rotation.txt').read_text()
-        RESULTS['rotation'] = json.loads(text[text.index('{\n  "samples"'):])
-        finalize_security()
     if stage in ('2','all','remaining'): task2()
     if stage in ('3','all','remaining'): task3()
     if stage in ('4','all','remaining'): task4()

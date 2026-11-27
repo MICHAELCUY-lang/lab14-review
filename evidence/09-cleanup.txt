@@ -1,0 +1,9 @@
+Recorded execution transcript | UTC | 2026-11-27T11:41:40.000198+00:00
+$ docker ps -a --filter label=com.docker.compose.project=lab14-review-bonus5 --format {{.Names}}
+exit=0
+$ docker volume ls --filter label=com.docker.compose.project=lab14-review-bonus5 --format {{.Name}}
+exit=0
+$ git ls-files -- secrets/ .env
+exit=0
+$ git log --all --oneline -- secrets/ .env
+exit=0

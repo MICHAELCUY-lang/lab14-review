@@ -21,8 +21,10 @@ for service in web-a web-b web-c; do
   check "$service runs as non-root" "$nonroot" 1
 done
 git rev-parse --git-dir >/dev/null 2>&1 || { echo 'FAIL  no Git repository'; exit 1; }
-tracked=$(git ls-files -- secrets/ .env | wc -l | tr -d ' ')
+tracked_paths=$(git ls-files -- secrets/ .env) || exit 1
+tracked=$(printf '%s\n' "$tracked_paths" | grep -c .)
 check 'no secret files tracked by Git' "$tracked" 0
-history=$(git log --all --format='%H' -- secrets/ .env | wc -l | tr -d ' ')
+history_ids=$(git log --all --format='%H' -- secrets/ .env) || exit 1
+history=$(printf '%s\n' "$history_ids" | grep -c .)
 check 'no secret files in any reachable Git history' "$history" 0
 exit "$fail"

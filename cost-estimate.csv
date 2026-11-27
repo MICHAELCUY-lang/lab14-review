@@ -1,0 +1,12 @@
+Line,Service,Last_month_USD,Next_month_USD,Decision_and_reason
+1,EC2 web fleet,7.59,22.77,Replace: 3 x t3.micro; one per AZ
+2,Attached gp2 boot disks,0.80,2.40,Keep and scale: 3 x 8 GB
+3,Unattached old-db disk,10.00,0.00,Delete after ownership check; no retention requirement assumed
+4,Public IPv4,7.30,21.90,Replace: 3 web IPs + minimum 3 ALB IPs; release idle EIP
+5,Unused NAT gateway,33.75,0.00,Delete: public web egress; private DB has no internet route
+6,Idle load-test RDS,129.94,0.00,Delete after confirming no dependency
+7,Shop RDS plus storage,15.44,30.88,Replace: Multi-AZ; exercise approximation doubles compute/storage
+8,Excess backup storage,2.85,2.85,Keep: 30 GB excess; restore-tested backups
+9,CloudWatch Logs,5.30,1.06,Resize: 2 GB ingest and 2 GB stored; explicit retention
+10,ALB + one average LCU,0.00,22.27,"Add: replaces single HAProxy; traffic assumption, not a measured AWS bill"
+TOTAL,,212.97,104.13,Rounded only after summing exact estimates

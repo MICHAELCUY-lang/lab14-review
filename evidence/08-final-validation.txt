@@ -1,0 +1,34 @@
+Recorded execution transcript | UTC | 2026-11-27T11:41:32.440181+00:00
+$ "C:\Program Files\Git\bin\bash.exe" audit.sh
+PASS  db-primary publishes no port
+PASS  no PASSWORD= in container environment
+PASS  web-a runs as non-root
+PASS  web-b runs as non-root
+PASS  web-c runs as non-root
+PASS  no secret files tracked by Git
+PASS  no secret files in any reachable Git history
+exit=0
+$ docker compose exec -T db-primary psql -U postgres -d app -c "SELECT count(*) AS restored_rows FROM notes;"
+ restored_rows 
+---------------
+           340
+(1 row)
+
+exit=0
+$ docker compose exec -T db-primary psql -U postgres -d app -c "SELECT state, sync_state FROM pg_stat_replication;"
+   state   | sync_state 
+-----------+------------
+ streaming | async
+(1 row)
+
+exit=0
+$ docker compose exec -T db-replica psql -U postgres -d app -c "SELECT pg_is_in_recovery();"
+ pg_is_in_recovery 
+-------------------
+ t
+(1 row)
+
+exit=0
+$ docker compose exec -T backup sh -c "ls -1 /backups/*.dump | wc -l"
+5
+exit=0

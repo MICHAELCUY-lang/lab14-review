@@ -1,0 +1,156 @@
+Recorded execution transcript | UTC | 2026-11-27T11:28:19.050+00:00
+$ docker compose down -v --remove-orphans
+ Container lab14-review-bonus5-db-replica-1 Stopping 
+ Container lab14-review-bonus5-writer-1 Stopping 
+ Container lab14-review-bonus5-web-b-1 Stopping 
+ Container lab14-review-bonus5-web-c-1 Stopping 
+ Container lab14-review-bonus5-lb-1 Stopping 
+ Container lab14-review-bonus5-backup-1 Stopping 
+ Container lab14-review-bonus5-web-a-1 Stopping 
+ Container lab14-review-bonus5-db-replica-1 Stopped 
+ Container lab14-review-bonus5-db-replica-1 Removing 
+ Container lab14-review-bonus5-db-replica-1 Removed 
+ Container lab14-review-bonus5-db-primary-1 Stopping 
+ Container lab14-review-bonus5-db-primary-1 Stopped 
+ Container lab14-review-bonus5-db-primary-1 Removing 
+ Container lab14-review-bonus5-db-primary-1 Removed 
+ Container lab14-review-bonus5-web-b-1 Stopped 
+ Container lab14-review-bonus5-web-b-1 Removing 
+ Container lab14-review-bonus5-web-b-1 Removed 
+ Container lab14-review-bonus5-web-a-1 Stopped 
+ Container lab14-review-bonus5-web-a-1 Removing 
+ Container lab14-review-bonus5-web-a-1 Removed 
+ Container lab14-review-bonus5-backup-1 Stopped 
+ Container lab14-review-bonus5-backup-1 Removing 
+ Container lab14-review-bonus5-backup-1 Removed 
+ Container lab14-review-bonus5-writer-1 Stopped 
+ Container lab14-review-bonus5-writer-1 Removing 
+ Container lab14-review-bonus5-writer-1 Removed 
+ Container lab14-review-bonus5-web-c-1 Stopped 
+ Container lab14-review-bonus5-web-c-1 Removing 
+ Container lab14-review-bonus5-web-c-1 Removed 
+ Container lab14-review-bonus5-lb-1 Stopped 
+ Container lab14-review-bonus5-lb-1 Removing 
+ Container lab14-review-bonus5-lb-1 Removed 
+ Volume lab14-review-bonus5_replica-data Removing 
+ Network lab14-review-bonus5_region Removing 
+ Volume lab14-review-bonus5_primary-data Removing 
+ Network lab14-review-bonus5_edge Removing 
+ Volume lab14-review-bonus5_replica-data Removed 
+ Volume lab14-review-bonus5_primary-data Removed 
+ Network lab14-review-bonus5_region Removed 
+ Network lab14-review-bonus5_edge Removed
+exit=0
+$ docker compose up -d
+ Network lab14-review-bonus5_edge Creating 
+ Network lab14-review-bonus5_region Creating 
+ Network lab14-review-bonus5_edge Creating 
+ Network lab14-review-bonus5_region Creating 
+ Volume lab14-review-bonus5_replica-data Creating 
+ Volume lab14-review-bonus5_replica-data Creating 
+ Volume lab14-review-bonus5_primary-data Creating 
+ Volume lab14-review-bonus5_primary-data Creating 
+ Volume lab14-review-bonus5_replica-data Created 
+ Volume lab14-review-bonus5_replica-data Created 
+ Volume lab14-review-bonus5_primary-data Created 
+ Volume lab14-review-bonus5_primary-data Created 
+ Network lab14-review-bonus5_region Created 
+ Network lab14-review-bonus5_region Created 
+ Container lab14-review-bonus5-writer-1 Creating 
+ Container lab14-review-bonus5-web-b-1 Creating 
+ Container lab14-review-bonus5-web-c-1 Creating 
+ Container lab14-review-bonus5-db-primary-1 Creating 
+ Container lab14-review-bonus5-web-a-1 Creating 
+ Container lab14-review-bonus5-backup-1 Creating 
+ Network lab14-review-bonus5_edge Created 
+ Network lab14-review-bonus5_edge Created 
+ Container lab14-review-bonus5-lb-1 Creating 
+ Container lab14-review-bonus5-writer-1 Created 
+ Container lab14-review-bonus5-web-b-1 Created 
+ Container lab14-review-bonus5-web-c-1 Created 
+ Container lab14-review-bonus5-backup-1 Created 
+ Container lab14-review-bonus5-web-a-1 Created 
+ Container lab14-review-bonus5-lb-1 Created 
+ Container lab14-review-bonus5-db-primary-1 Created 
+ Container lab14-review-bonus5-db-replica-1 Creating 
+ Container lab14-review-bonus5-db-replica-1 Created 
+ Container lab14-review-bonus5-backup-1 Starting 
+ Container lab14-review-bonus5-web-b-1 Starting 
+ Container lab14-review-bonus5-web-c-1 Starting 
+ Container lab14-review-bonus5-writer-1 Starting 
+ Container lab14-review-bonus5-web-a-1 Starting 
+ Container lab14-review-bonus5-lb-1 Starting 
+ Container lab14-review-bonus5-db-primary-1 Starting 
+ Container lab14-review-bonus5-backup-1 Started 
+ Container lab14-review-bonus5-web-b-1 Started 
+ Container lab14-review-bonus5-web-c-1 Started 
+ Container lab14-review-bonus5-writer-1 Started 
+ Container lab14-review-bonus5-web-a-1 Started 
+ Container lab14-review-bonus5-lb-1 Started 
+ Container lab14-review-bonus5-db-primary-1 Started 
+ Container lab14-review-bonus5-db-primary-1 Waiting 
+ Container lab14-review-bonus5-db-primary-1 Healthy 
+ Container lab14-review-bonus5-db-replica-1 Starting 
+ Container lab14-review-bonus5-db-replica-1 Started
+exit=0
+$ bash failover.sh &
+$ docker compose kill db-primary
+ Container lab14-review-bonus5-db-primary-1 Killing 
+ Container lab14-review-bonus5-db-primary-1 Killed
+exit=0
+2026-11-27T11:28:40.615Z watching db-primary
+2026-11-27T11:28:42.263Z primary check failed (1/3)
+2026-11-27T11:28:45.612Z primary check failed (2/3)
+2026-11-27T11:28:48.974Z primary check failed (3/3)
+ Container lab14-review-bonus5-db-primary-1 Stopping 
+ Container lab14-review-bonus5-db-primary-1 Stopped 
+2026-11-27T11:28:49.640Z old primary fenced
+ pg_promote 
+------------
+ t
+(1 row)
+
+2026-11-27T11:28:52.357Z replica promoted
+2026-11-27T11:28:52.374Z DB address repointed
+
+$ docker compose exec -T db-replica psql -X -At -v ON_ERROR_STOP=1 -U postgres -d app
+1
+2
+3
+4
+5
+6
+7
+8
+35
+36
+37
+exit=0
+{
+  "samples": 29,
+  "failed_requests": 19,
+  "first_ok_s": 10.168,
+  "last_failure_s": 9.667,
+  "max_latency_s": 0.0552,
+  "zones": [
+    "a",
+    "b",
+    "c"
+  ],
+  "failure_utc": "2026-11-27T11:28:42.228+00:00",
+  "run": 1,
+  "acknowledged_before_failure": 8,
+  "lost_acknowledged_rows": 0,
+  "missing_ids": [],
+  "expected": "RTO <= 10 s, RPO 0 rows at this light load; async replication can lose rows"
+}
+$ docker compose logs --tail=8 writer
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778922.619045}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778924.6262498}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778926.6325092}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778928.6394498}
+writer-1  | {"event": "WRITE_FAILED", "error": "OperationalError", "epoch": 1795778930.6437812}
+writer-1  | {"event": "ACK", "id": 35, "epoch": 1795778932.6615157}
+writer-1  | {"event": "ACK", "id": 36, "epoch": 1795778934.6727867}
+writer-1  | {"event": "ACK", "id": 37, "epoch": 1795778936.682796}
+exit=0
