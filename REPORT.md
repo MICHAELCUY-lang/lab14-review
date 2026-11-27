@@ -1,4 +1,4 @@
-Repository URL: ADD YOUR GITHUB REPOSITORY URL BEFORE SUBMITTING
+Repository URL: https://github.com/MICHAELCUY-lang/lab14-review
 
 # High Availability, Security
 and Cost Optimization
@@ -18,7 +18,7 @@ A self-contained local equivalent was built because the Practice 14 starter was 
 | Restored data | 299 of 302 rows recovered; 3 lost; data RTO 9.167 s. |
 | AWS paper estimate | $212.97 last month -> $104.13 next month; $108.84 reduction from rounded totals. |
 
-Submission status: the code, report and evidence are prepared. The user will create the GitHub repository and add its URL in the fillable field below before submitting this PDF to Canvas. No upload has been performed.
+Repository: https://github.com/MICHAELCUY-lang/lab14-review. The code, report and evidence are prepared for this repository. The URL is filled in below. Confirm that the files are visible on GitHub, then submit this PDF to Canvas. No Canvas upload has been performed.
 
 Evidence convention: screenshots are browser captures of actual recorded command transcripts, with generated lab credentials redacted. Full transcripts and request JSONL files are included in the repository. They are not native terminal-window captures.
 
@@ -293,4 +293,4 @@ References accessed 27 November 2026. AWS references support the ALB assumptions
 
 ## Before submitting
 
-1. Create the GitHub repository lab14-review and push the supplied clean project files. Do not add generated secrets, .env or dumps. 2. Fill the repository URL field on page 1 of this PDF, or add the URL to REPORT.md and regenerate/export the report. 3. Open the saved PDF again to confirm the URL is visible and correct. 4. Upload one PDF to Canvas by the stated deadline. These final publication/submission steps remain with the user.
+1. Verify that the code, report and evidence are visible at https://github.com/MICHAELCUY-lang/lab14-review. Generated secrets, .env and dumps are excluded. 2. Open this saved PDF to confirm the repository URL on page 1 is correct. 3. Upload one PDF to Canvas by the stated deadline. Canvas submission remains with the user.

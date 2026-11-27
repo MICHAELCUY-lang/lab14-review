@@ -2,7 +2,9 @@
 
 This repository implements the five incidents in the supplied Lab Work 14 handout. The Practice 14 starter was unavailable, so this is a self-contained equivalent, tested with Docker Desktop on Windows. The report is in English, matching the handout.
 
-**Submission:** publish this directory as a new GitHub repository named `lab14-review`, add its URL to `REPORT.md` and the PDF, then upload the PDF to Canvas. No repository has been published and no Canvas submission has been made.
+**Repository:** https://github.com/MICHAELCUY-lang/lab14-review
+
+**Submission:** the repository URL is included in `REPORT.md` and `Lab14-Report.pdf`. Verify the uploaded files, then submit the PDF to Canvas. Canvas submission remains pending.
 
 ## Start
 
