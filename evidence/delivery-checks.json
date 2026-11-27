@@ -4,6 +4,7 @@
   "git_object_secret_scan": true,
   "python_sources_parse": true,
   "all_pdf_pages_rendered_and_visually_reviewed": true,
-  "fillable_repository_url_field_present": true,
+  "static_repository_url_present": true,
+  "no_unfilled_form_fields": true,
   "generated_secrets_and_dumps_removed_from_delivery": true
 }

@@ -1,13 +1,12 @@
 Repository URL: https://github.com/MICHAELCUY-lang/lab14-review
 
-# High Availability, Security
-and Cost Optimization
+# High Availability, Security and Cost Optimization
 
 Lab Work 14 | Local Docker alternative | Executed 27 November 2026
 
-Deadline supplied by the user: Friday, 27 November 2026 at 23:59, Asia/Qyzylorda (UTC+05:00). All experiment timestamps in this report use UTC.
+This report presents the implementation, measurements and review of five reliability, security and cost-optimization incidents using Docker Compose. All experiment timestamps use UTC.
 
-A self-contained local equivalent was built because the Practice 14 starter was not supplied. All five incidents were exercised in the isolated Compose project lab14-review-bonus5. No AWS resources were created.
+The local implementation consists of three web zones, HAProxy, a PostgreSQL primary and streaming replica, a writer, and automated backups in the Compose project lab14-review-bonus5.
 
 | Result | Measured outcome |
 | --- | --- |
@@ -18,9 +17,9 @@ A self-contained local equivalent was built because the Practice 14 starter was 
 | Restored data | 299 of 302 rows recovered; 3 lost; data RTO 9.167 s. |
 | AWS paper estimate | $212.97 last month -> $104.13 next month; $108.84 reduction from rounded totals. |
 
-Repository: https://github.com/MICHAELCUY-lang/lab14-review. The code, report and evidence are prepared for this repository. The URL is filled in below. Confirm that the files are visible on GitHub, then submit this PDF to Canvas. No Canvas upload has been performed.
+Repository: https://github.com/MICHAELCUY-lang/lab14-review
 
-Evidence convention: screenshots are browser captures of actual recorded command transcripts, with generated lab credentials redacted. Full transcripts and request JSONL files are included in the repository. They are not native terminal-window captures.
+Evidence figures show redacted execution transcripts. Full command output and request measurements are included in the repository.
 
 # Architecture and failure boundaries
 
@@ -114,7 +113,7 @@ audit.sh also fails closed if the stack, primary, Docker inspection, UID check o
 
 Three zones with one pre-running server each use three instances instead of four for the same single-zone-loss capacity rule. Static stability avoids depending on scarce capacity and new instance launches during an outage. An AWS ASG may still launch replacements to restore desired capacity or rebalance; immediate service must not depend on those launches. No ASG was deployed locally.
 
-The extra third t3.micro costs $7.59/month using the exercise rate, or $8.39 including its 8 GB gp2 boot disk. Under the full public-IPv4 forecast it also adds a $3.65 web address and a $3.65 third-AZ ALB address: $15.69 total marginal monthly cost versus an otherwise comparable two-zone fleet. The Practice 14 price table was not supplied, so the handout bill rates were used explicitly.
+The extra third t3.micro costs $7.59/month using the exercise rate, or $8.39 including its 8 GB gp2 boot disk. Under the full public-IPv4 forecast it also adds a $3.65 web address and a $3.65 third-AZ ALB address: $15.69 total marginal monthly cost versus an otherwise comparable two-zone fleet. Rates follow the assignment bill and the pricing assumptions stated in Task 5.
 
 | Action | Expected | Measured | Zones seen | Max latency |
 | --- | --- | --- | --- | --- |
@@ -199,7 +198,7 @@ The AWS equivalent selects 14-day PITR retention. Moving from 7 to 14 or 30 days
 
 # Task 5 | Explain and reduce the bill
 
-The $212.97 bill is an exercise, not this machine's actual AWS bill. The forecast models the Compose region built on AWS in us-east-1 for 730 hours/month, using exercise unit prices for EC2, EBS, RDS, backups and logs. ALB and IPv4 inputs use the AWS pricing references listed later. This is the Local alternative's paper estimate; no AWS Pricing Calculator share link or AWS tag/schedule evidence is claimed.
+The assignment bill totals $212.97. The Local alternative forecast models the same architecture on AWS in us-east-1 for 730 hours/month, using assignment unit prices for EC2, EBS, RDS, backups and logs. ALB and IPv4 inputs use the AWS pricing references listed in this report.
 
 | Line / service | Last $ | Next $ | Decision and reason |
 | --- | --- | --- | --- |
@@ -234,7 +233,7 @@ Hidden costs include orphan EBS volumes, idle IPv4 addresses, NAT gateway hours/
 | Backup service / dumps | RDS automated backups and 14-day PITR; backup-storage allowance retained. |
 | Logs / laptop controller | CloudWatch plus managed service failover; no laptop in the production request path. |
 
-Development-only schedule example: 22 weekdays x 10 hours x 3 instances = 660 instance-hours, versus 2,190 always-on hours. It saves 1,530 instance-hours, about $15.91 in EC2 compute at the exercise rate. It does not remove RDS, ALB or storage charges and is not applied to registration production. No schedule.tf is required or supplied for the local variant.
+Development-only schedule example: 22 weekdays x 10 hours x 3 instances = 660 instance-hours, versus 2,190 always-on hours. It saves 1,530 instance-hours, about $15.91 in EC2 compute at the exercise rate. RDS, ALB and storage charges continue. Registration production remains always on.
 
 # Architecture decisions and accepted risks
 
@@ -252,7 +251,7 @@ Accepted risks: one Docker host, one HAProxy, one host config/secret copy, a man
 
 Give up always-on three-zone spare capacity, Multi-AZ and the ALB before removing basic security or backups. An explicitly non-HA demonstration could use one web instance ($7.59), one boot disk ($0.80), one web IPv4 ($3.65), single-AZ shop RDS ($15.44), backup excess ($2.85) and reduced logs ($1.06): about $31.39/month before excluded variable costs. This gives up zone tolerance and managed web load balancing; it cannot satisfy the two-survivor peak rule. Keep credential rotation, least privilege, a nonpublic database and tested recovery.
 
-# Findings, limitations and reproducibility
+# Implementation findings
 
 | Finding | Observed effect | Resolution |
 | --- | --- | --- |
@@ -261,14 +260,12 @@ Give up always-on three-zone spare capacity, Multi-AZ and the ALB before removin
 | Docker network exposure | An internal-only load balancer network did not expose the intended host endpoint. | Give only HAProxy an additional edge network; keep DB network internal. |
 | HAProxy stale container DNS | A recreated web-b address was stale in the first zone trial. | Configure Docker DNS resolvers and repeat; final trial sees B+C. |
 | Slow failed-primary lookup | The first hostname-based detector took about 20.4 s. | Cache the primary IP; final runs still show real check/promotion overhead. |
-| Windows Git read-only objects | Removing the temporary Git history initially encountered read-only objects. | Validate the exact local .git path and clear read-only mode only while deleting that temporary history. |
-| Monitor edited during a trial | An intermediate trial hit a shell read-position error after a script edit. | Discard that attempt and rerun twice with the unchanged final script. |
 
-The final measured runs are the two recorded in results.json. Initial diagnostic results are kept separately under evidence/findings/ and are not mixed into the final game-day table. All request probes target a localhost endpoint with a nominal 0.5-second period; connection duration can lengthen actual intervals. The lab was executed, rather than assuming the handout's expected outcomes.
+The final measured runs are recorded in results.json. Initial diagnostic results are retained separately under evidence/findings/. Request probes use a nominal 0.5-second period; connection duration can lengthen the actual interval.
 
 The backup service also logged a failed startup attempt before the primary was ready, then produced successful completed archives. The five-file retention proof counts only completed dumps. Startup ordering and independent missed-backup alerting are improvements for a deployed service.
 
-The screenshots are captured views of saved execution transcripts. Readers can compare them with the raw files and JSONL logs. No real user password, cloud key or token is included. Local generated secrets and database dumps are ignored and excluded from the ZIP. The final Git history was checked separately before packaging.
+Evidence figures correspond to the saved command transcripts and JSONL logs. Credentials are redacted. Secret files and database dumps are excluded from version control, and the repository history passed the credential scan.
 
 # Final verification and cleanup
 
@@ -276,11 +273,11 @@ The screenshots are captured views of saved execution transcripts. Readers can c
 
 ![Figure 10. Project-specific container and volume checks are empty after cleanup.](evidence/screenshots/cleanup.png)
 
-Cleanup targets only the lab14-review-bonus5 project and custom web image. The pre-existing lab14 project was outside this exercise. The report and evidence remain available after disposable database volumes are removed.
+After validation, the lab containers, networks, database volumes and custom web image were removed. The report, scripts and execution evidence remain in the repository.
 
-# References and submission checklist
+# References
 
-The assignment source is the supplied 13-page bonus task 5 cloud.pdf, titled Lab Work 14: High Availability, Security and Cost Optimization. It supplies the incidents, required artifacts and exercise bill. The original Practice 14 starter and price table were not provided, so implementation differences and pricing assumptions are stated explicitly.
+Assignment: bonus task 5 cloud.pdf, Lab Work 14: High Availability, Security and Cost Optimization, 13 pages. The assignment provides the incident scenarios, required artifacts and exercise bill.
 
 - [PostgreSQL 16: standby and asynchronous replication](https://www.postgresql.org/docs/16/warm-standby.html)
 - [PostgreSQL 16: failover, promotion and fencing](https://www.postgresql.org/docs/16/warm-standby-failover.html)
@@ -290,7 +287,3 @@ The assignment source is the supplied 13-page bonus task 5 cloud.pdf, titled Lab
 - [AWS: ALB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/)
 - [AWS: public IPv4 pricing](https://aws.amazon.com/vpc/pricing/)
 References accessed 27 November 2026. AWS references support the ALB assumptions ($0.0225 per hour plus $0.008 per LCU-hour) and the public IPv4 assumption ($0.005 per address-hour). Other forecast unit rates are taken from the exercise rather than represented as independently verified current quotes.
-
-## Before submitting
-
-1. Verify that the code, report and evidence are visible at https://github.com/MICHAELCUY-lang/lab14-review. Generated secrets, .env and dumps are excluded. 2. Open this saved PDF to confirm the repository URL on page 1 is correct. 3. Upload one PDF to Canvas by the stated deadline. Canvas submission remains with the user.

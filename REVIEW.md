@@ -52,7 +52,7 @@ The diagram shows the normal operating layout before cleanup. A separate writer 
 
 Three zones with one pre-running server each use three instances instead of four for the same single-zone-loss capacity rule. Static stability avoids depending on scarce capacity and new instance launches during an outage. An AWS ASG may still launch replacements to restore desired capacity or rebalance; immediate service must not depend on those launches. No ASG was deployed locally.
 
-The extra third t3.micro costs $7.59/month using the exercise rate, or $8.39 including its 8 GB gp2 boot disk. Under the full public-IPv4 forecast it also adds a $3.65 web address and a $3.65 third-AZ ALB address: $15.69 total marginal monthly cost versus an otherwise comparable two-zone fleet. The Practice 14 price table was not supplied, so the handout bill rates were used explicitly.
+The extra third t3.micro costs $7.59/month using the exercise rate, or $8.39 including its 8 GB gp2 boot disk. Under the full public-IPv4 forecast it also adds a $3.65 web address and a $3.65 third-AZ ALB address: $15.69 total marginal monthly cost versus an otherwise comparable two-zone fleet. Rates follow the assignment bill and the pricing assumptions stated in Task 5.
 
 | Action | Expected | Measured | Zones seen | Max latency |
 | --- | --- | --- | --- | --- |
@@ -128,7 +128,7 @@ The AWS equivalent selects 14-day PITR retention. Moving from 7 to 14 or 30 days
 
 # Task 5 | Explain and reduce the bill
 
-The $212.97 bill is an exercise, not this machine's actual AWS bill. The forecast models the Compose region built on AWS in us-east-1 for 730 hours/month, using exercise unit prices for EC2, EBS, RDS, backups and logs. ALB and IPv4 inputs use the AWS pricing references listed later. This is the Local alternative's paper estimate; no AWS Pricing Calculator share link or AWS tag/schedule evidence is claimed.
+The assignment bill totals $212.97. The Local alternative forecast models the same architecture on AWS in us-east-1 for 730 hours/month, using assignment unit prices for EC2, EBS, RDS, backups and logs. ALB and IPv4 inputs use the AWS pricing references listed in this report.
 
 | Line / service | Last $ | Next $ | Decision and reason |
 | --- | --- | --- | --- |

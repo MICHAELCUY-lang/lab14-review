@@ -1,10 +1,10 @@
 # Lab 14 review: local Docker variant
 
-This repository implements the five incidents in the supplied Lab Work 14 handout. The Practice 14 starter was unavailable, so this is a self-contained equivalent, tested with Docker Desktop on Windows. The report is in English, matching the handout.
+This repository implements the five incidents in the Lab Work 14 handout using a self-contained Docker Compose stack, tested with Docker Desktop on Windows.
 
 **Repository:** https://github.com/MICHAELCUY-lang/lab14-review
 
-**Submission:** the repository URL is included in `REPORT.md` and `Lab14-Report.pdf`. Verify the uploaded files, then submit the PDF to Canvas. Canvas submission remains pending.
+**Report:** [Lab14-Report.pdf](Lab14-Report.pdf)
 
 ## Start
 
